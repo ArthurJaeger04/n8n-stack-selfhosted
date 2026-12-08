@@ -1,5 +1,7 @@
 # Stack de automação self-hosted (n8n + PostgreSQL + Redis + RabbitMQ)
 
+[![CI](https://github.com/ArthurJaeger04/n8n-stack-selfhosted/actions/workflows/ci.yml/badge.svg)](https://github.com/ArthurJaeger04/n8n-stack-selfhosted/actions/workflows/ci.yml)
+
 Ambiente de automação em Docker Compose, com reverse proxy, healthchecks e dados persistentes.
 
 ## Arquitetura
