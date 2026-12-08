@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validar-e-subir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Criar .env de teste
+        run: cp .env.example .env
+
+      - name: Validar o docker-compose
+        run: docker compose config --quiet
+
+      - name: Subir a stack e esperar ficar saudável
+        run: docker compose up -d --wait --wait-timeout 180
+
+      - name: Mostrar status
+        if: always()
+        run: docker compose ps
+
+      - name: Logs se falhar
+        if: failure()
+        run: docker compose logs
+
+      - name: Derrubar tudo
+        if: always()
+        run: docker compose down -v
